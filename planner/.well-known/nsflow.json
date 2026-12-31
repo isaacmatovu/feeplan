@@ -1,0 +1,18 @@
+{
+  "protocol": "nsflow-link/v1",
+  "exports": [
+    {
+      "network": "feeplan",
+      "front_man": "fee_planner",
+      "aliases": [
+        "feeplan",
+        "fee_planner"
+      ],
+      "url": "feeplan"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

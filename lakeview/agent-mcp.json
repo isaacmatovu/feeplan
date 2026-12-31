@@ -1,0 +1,7 @@
+{
+  "protocol": "nsflow-agent-mcp/v1",
+  "network": "lakeview",
+  "front_man": "lakeview_office",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

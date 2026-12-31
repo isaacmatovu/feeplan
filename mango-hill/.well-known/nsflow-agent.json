@@ -1,0 +1,7 @@
+{
+  "protocol": "nsflow-agent-mcp/v1",
+  "network": "mango_hill",
+  "front_man": "mango_hill_office",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

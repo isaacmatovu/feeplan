@@ -1,0 +1,75 @@
+{
+  "brand": "Mango Hill Primary School",
+  "networks": [
+    {
+      "name": "mango_hill",
+      "front_man": "mango_hill_office",
+      "hocon": "./mango_hill.network.json",
+      "description": "Ask about fees, requirements and payment dates at Mango Hill Primary School (demo).",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is P5 day tuition?",
+        "What must a pupil bring?",
+        "When is the second instalment due?",
+        "Can you reserve a place for my child?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsflow-agent-mcp/v1",
+    "network": "mango_hill",
+    "front_man": "mango_hill_office",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6f43"
+  },
+  "linking": {
+    "protocol": "nsflow-link/v1",
+    "exports": [
+      {
+        "network": "mango_hill",
+        "front_man": "mango_hill_office",
+        "aliases": [
+          "mango_hill",
+          "mango_hill_office"
+        ],
+        "url": "mango_hill"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_school_fees"
+    ]
+  }
+}

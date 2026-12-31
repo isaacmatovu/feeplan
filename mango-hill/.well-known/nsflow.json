@@ -1,0 +1,18 @@
+{
+  "protocol": "nsflow-link/v1",
+  "exports": [
+    {
+      "network": "mango_hill",
+      "front_man": "mango_hill_office",
+      "aliases": [
+        "mango_hill",
+        "mango_hill_office"
+      ],
+      "url": "mango_hill"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

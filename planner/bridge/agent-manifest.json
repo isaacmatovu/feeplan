@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "feeplan"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

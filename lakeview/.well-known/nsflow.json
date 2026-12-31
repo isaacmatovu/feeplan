@@ -1,0 +1,18 @@
+{
+  "protocol": "nsflow-link/v1",
+  "exports": [
+    {
+      "network": "lakeview",
+      "front_man": "lakeview_office",
+      "aliases": [
+        "lakeview",
+        "lakeview_office"
+      ],
+      "url": "lakeview"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

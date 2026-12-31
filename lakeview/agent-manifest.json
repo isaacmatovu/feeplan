@@ -1,0 +1,75 @@
+{
+  "brand": "Lakeview Junior School",
+  "networks": [
+    {
+      "name": "lakeview",
+      "front_man": "lakeview_office",
+      "hocon": "./lakeview.network.json",
+      "description": "Ask about fees, requirements and payment dates at Lakeview Junior School (demo).",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is P5 day tuition?",
+        "What must a pupil bring?",
+        "When is the second instalment due?",
+        "Can you reserve a place for my child?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsflow-agent-mcp/v1",
+    "network": "lakeview",
+    "front_man": "lakeview_office",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsflow-link/v1",
+    "exports": [
+      {
+        "network": "lakeview",
+        "front_man": "lakeview_office",
+        "aliases": [
+          "lakeview",
+          "lakeview_office"
+        ],
+        "url": "lakeview"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_school_fees"
+    ]
+  }
+}
