@@ -16,8 +16,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/mango_hill": "Mango Hill Primary School",
-    "http://[::1]:8083/lakeview": "Lakeview Junior School"
+    "https://feeplan-mango-hill.vercel.app/mango_hill": "Mango Hill Primary School",
+    "https://feeplan-lakeview.vercel.app/lakeview": "Lakeview Junior School"
   },
   "tools": [
     {
@@ -43,8 +43,8 @@
         "website_add_child",
         "website_set_money",
         "website_clear_plan",
-        "http://localhost:8081/mango_hill",
-        "http://[::1]:8083/lakeview"
+        "https://feeplan-mango-hill.vercel.app/mango_hill",
+        "https://feeplan-lakeview.vercel.app/lakeview"
       ]
     }
   ]

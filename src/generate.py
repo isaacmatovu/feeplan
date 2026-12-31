@@ -7,8 +7,8 @@ T = f"{KIT}/templates"
 # Change these three after deploying, then run this file and the build again.
 ORIGINS = {
     "planner": "http://127.0.0.1:8080",
-    "mango-hill": "http://localhost:8081",
-    "lakeview": "http://[::1]:8083",
+    "mango-hill": "https://feeplan-mango-hill.vercel.app",
+    "lakeview": "https://feeplan-lakeview.vercel.app",
 }
 
 SCHOOLS = {
