@@ -6,7 +6,9 @@
       "front_man": "fee_planner",
       "hocon": "./feeplan.network.json",
       "description": "Plan next term's school fees: what it costs, what you are short and when to pay (demo).",
-      "tags": ["agentified-website"],
+      "tags": [
+        "agentified-website"
+      ],
       "sample_queries": [
         "My daughter is in P5 day at Mango Hill. I have 200,000 and can add 150,000 a month. Can I cover next term?",
         "What must a pupil bring to Lakeview?",
@@ -45,7 +47,10 @@
       {
         "network": "feeplan",
         "front_man": "fee_planner",
-        "aliases": ["feeplan", "fee_planner"],
+        "aliases": [
+          "feeplan",
+          "fee_planner"
+        ],
         "url": "feeplan"
       }
     ],
@@ -66,6 +71,11 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["get_planner", "add_child", "set_money", "clear_plan"]
+    "agentTools": [
+      "get_planner",
+      "add_child",
+      "set_money",
+      "clear_plan"
+    ]
   }
 }

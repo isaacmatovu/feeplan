@@ -67,19 +67,57 @@ function render() {
   if (typeof document === "undefined") return;
   const state = getState();
   const list = document.querySelector("#children");
-  list.replaceChildren(...data.children.map((c) => {
-    const item = document.createElement("li");
-    item.textContent = `${c.name}: ${c.cls} ${c.section}, ${SCHOOL_SITES[c.school]?.name}`;
-    return item;
-  }));
+  list.replaceChildren(...data.children.map((c) =>
+    el("li", "", `${c.name} · ${c.cls} ${c.section} · ${SCHOOL_SITES[c.school]?.name}`)));
   const box = document.querySelector("#plan");
-  const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; box.append(el); };
   box.replaceChildren();
-  if (state.notPlanned.length) add("p", `Fees not loaded for: ${state.notPlanned.join(", ")}.`);
+  if (state.notPlanned.length) box.append(el("p", "warn", `Fees not loaded for: ${state.notPlanned.join(", ")}.`));
   const { plan } = state;
-  if (!plan.children.length) return add("p", "Add a child to see the plan.");
-  add("p", `Term total: ${ugx(plan.total)} (tuition and requirements).`);
-  for (const p of plan.payments) add("p", `By ${p.date}: pay ${ugx(p.amount)}. ${p.shortfall ? `Short by ${ugx(p.shortfall)}.` : "Covered."}`);
+  if (!plan.children.length) {
+    box.append(el("p", "empty", "Add a child and your plan appears here."));
+    return;
+  }
+  const status = el("p", plan.shortfall ? "status short" : "status ok",
+    plan.shortfall ? `You are short by ${ugx(plan.shortfall)}` : "You are on track to cover next term");
+  const tiles = el("div", "tiles");
+  tiles.append(tile("Term total", ugx(plan.total)), tile("Saved now", ugx(plan.saved)), tile("Added monthly", ugx(plan.monthly)));
+  const timeline = el("ol", "timeline");
+  for (const p of plan.payments) {
+    const item = el("li", p.shortfall ? "short" : "ok");
+    const bar = el("progress");
+    bar.max = p.totalDueByThen;
+    bar.value = Math.min(p.availableByThen, p.totalDueByThen);
+    bar.setAttribute("aria-label", `Money ready by ${niceDate(p.date)}`);
+    item.append(
+      el("strong", "", niceDate(p.date)),
+      el("span", "amount", `Pay ${ugx(p.amount)}`),
+      bar,
+      el("small", "", p.shortfall ? `Short by ${ugx(p.shortfall)}` : "Covered"),
+    );
+    timeline.append(item);
+  }
+  const breakdown = el("ul", "breakdown");
+  for (const c of plan.children) {
+    breakdown.append(el("li", "", `${c.name}: tuition ${ugx(c.tuition)} + requirements ${ugx(c.requirements)}`));
+  }
+  box.append(status, tiles, timeline, breakdown);
+}
+
+function el(tag, className = "", text = "") {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function tile(label, value) {
+  const node = el("div", "tile");
+  node.append(el("small", "", label), el("strong", "", value));
+  return node;
+}
+
+function niceDate(iso) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
 export const App = { page: { getState, ready, addChild, setMoney, clearPlan } };
@@ -100,6 +138,16 @@ if (typeof document !== "undefined") {
   document.querySelector("#clear").addEventListener("click", () => {
     if (confirm("Delete the children and amounts saved in this browser?")) clearPlan();
   });
+  for (const button of document.querySelectorAll("[data-prompt]")) {
+    button.addEventListener("click", () => {
+      const input = document.querySelector("#ns-input");
+      if (!input) return;
+      input.value = button.dataset.prompt;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.focus();
+      input.scrollIntoView({ block: "center" });
+    });
+  }
   render();
   loading.then(render);
 }

@@ -35,20 +35,16 @@ def write(path, text):
     with open(path, "w") as f:
         f.write(text)
 
-def shell(title, color, body):
+def shell(title, color, body, kicker="", tagline=""):
     css = open(f"{T}/assistant.css").read().replace("#2563eb", color)
-    base = f"""*{{box-sizing:border-box}}body{{font:16px/1.5 system-ui,sans-serif;margin:0;color:#1f2328;background:#fff}}
-main{{max-width:860px;margin:0 auto;padding:16px}}header{{background:{color};color:#fff;padding:16px}}header h1{{margin:0;font-size:1.4rem}}
-.demo{{background:#fff4ce;padding:8px 16px;font-size:.9rem}}table{{border-collapse:collapse;width:100%;margin:8px 0 24px}}
-th,td{{border:1px solid #d0d7de;padding:6px 8px;text-align:left}}form{{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}}
-label{{display:grid;font-size:.85rem;gap:2px;min-width:0;align-content:end}}main form input,main form select{{width:100%;min-width:0}}input,select,button{{font:inherit;padding:8px}}button{{background:{color};color:#fff;border:0;border-radius:6px;cursor:pointer}}
-"""
-    return base + css, f"""<!doctype html>
+    base = open("src/theme.css").read().replace("__BRAND__", color)
+    return css + base, f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="stylesheet" href="styles.css">
 <script type="module" src="script.js"></script><script type="module" src="site.js"></script></head>
-<body><header><h1>{title}</h1></header><div class="demo">Demo for a hackathon. The schools, fees and requirements are made up.</div>
-<main>{body}</main></body></html>
+<body><header class="hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{title}</h1><p class="tagline">{tagline}</p></div></header>
+<div class="demo">Demo for a hackathon. The schools, fees and requirements are made up.</div>
+<main class="wrap">{body}</main></body></html>
 """
 
 def assistant(name, sentence):
@@ -110,12 +106,13 @@ def school(key, s):
     write(f"{out}/js/fees.js", "// The school's published fees: the one source for the page, the bridge and the planner.\nexport const SCHOOL = "
           + json.dumps({k: s[k] for k in ["name", "termStart", "instalments", "firstShare", "secondDue", "tuition", "requirements"]}, indent=2) + ";\n")
     write(f"{out}/fees.json", json.dumps({k: s[k] for k in ["name", "termStart", "firstShare", "secondDue", "tuition", "requirements"]}, indent=2))
-    rows = "".join(f"<tr><td>{sec}</td><td>{cls}</td><td>UGX {v:,}</td></tr>" for sec, c in s["tuition"].items() for cls, v in c.items())
-    reqs = "".join(f"<tr><td>{n}</td><td>UGX {v:,}</td></tr>" for n, v in s["requirements"])
-    body = f"""<h2>Term 1, 2027 (starts {s['termStart']})</h2><table><tr><th>Section</th><th>Class</th><th>Tuition per term</th></tr>{rows}</table>
-<h2>Requirements for every pupil</h2><table><tr><th>Item</th><th>Estimated cost</th></tr>{reqs}</table><h2>Paying</h2><p>{s['instalments']}</p>
+    rows = "".join(f"<tr><td>{sec.title()}</td><td>{cls}</td><td class='num'>UGX {v:,}</td></tr>" for sec, c in s["tuition"].items() for cls, v in c.items())
+    reqs = "".join(f"<tr><td>{n}</td><td class='num'>UGX {v:,}</td></tr>" for n, v in s["requirements"])
+    body = f"""<div class="grid"><section class="card"><h2>Tuition per term</h2><table><tr><th>Section</th><th>Class</th><th class="num">Fee</th></tr>{rows}</table></section>
+<section class="card"><h2>Requirements for every pupil</h2><table><tr><th>Item</th><th class="num">Estimate</th></tr>{reqs}</table>
+<h2>Paying</h2><p>{s['instalments']}</p></section></div>
 """ + assistant(s["name"], "Ask about fees, requirements and payment dates.")
-    css, html = shell(s["name"], s["color"], body)
+    css, html = shell(s["name"], s["color"], body, "Term 1, 2027", f"Fees, requirements and payment dates. Term starts {s['termStart']}.")
     write(f"{out}/styles.css", css); write(f"{out}/index.html", html)
     write(f"{out}/script.js", "// The page is static; this module keeps the same layout as the other sites.\nexport const App = {};\n")
     action = """{
@@ -146,15 +143,32 @@ def planner():
     shutil.copy("src/planner-script.js", f"{out}/script.js")
     shutil.copy("src/planner-actions.js", f"{out}/site-actions.js")
     opts = "".join(f'<option value="{k}">{s["name"]}</option>' for k, s in SCHOOLS.items())
-    body = f"""<h2>Your children</h2><form id="child-form">
-<label>Child's first name or nickname<input name="name" required maxlength="30"></label><label>School<select name="school">{opts}</select></label>
-<label>Class<select name="cls">{''.join(f'<option>P{i}</option>' for i in range(1,8))}</select></label><label>Section<select name="section"><option>day</option><option>boarding</option></select></label>
-<button>Add child</button></form><p id="error" role="alert"></p><ul id="children"></ul>
-<h2>Your money</h2><form id="money-form"><label>Saved now (UGX)<input name="saved" type="number" min="0" step="1000" value="0"></label>
-<label>You can add each month (UGX)<input name="monthly" type="number" min="0" step="1000" value="0"></label><button>Save</button></form>
-<h2>Term plan</h2><div id="plan" aria-live="polite"></div><button id="clear" type="button">Delete my plan</button>
-""" + assistant("FeePlan", "Ask what next term will cost and whether your savings cover it.")
-    css, html = shell("FeePlan: school fees planner", color, body)
+    classes = "".join(f"<option>P{i}</option>" for i in range(1, 8))
+    body = f"""<div class="grid planner">
+<div class="stack">
+<section class="card"><h2><span class="step">1</span>Your children</h2>
+<form id="child-form">
+<label class="full">First name or nickname<input name="name" required maxlength="30" placeholder="e.g. Amina"></label>
+<label class="full">School<select name="school">{opts}</select></label>
+<label>Class<select name="cls">{classes}</select></label>
+<label>Section<select name="section"><option value="day">Day</option><option value="boarding">Boarding</option></select></label>
+<button class="full">Add child</button></form>
+<p id="error" role="alert"></p><ul id="children" class="chips"></ul></section>
+<section class="card"><h2><span class="step">2</span>Your money</h2>
+<form id="money-form">
+<label class="full">Saved now (UGX)<input name="saved" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+<label class="full">You can add each month (UGX)<input name="monthly" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+<button class="full">Update my plan</button></form></section>
+</div>
+<section class="card summary"><h2><span class="step">3</span>Your term plan</h2><div id="plan" aria-live="polite"></div>
+<button id="clear" type="button" class="quiet">Delete my plan</button></section>
+</div>
+<div class="prompts" aria-label="Example questions">
+<button type="button" data-prompt="My daughter is in P5 day at Mango Hill. I have 200,000 and can add 150,000 a month. Can I cover next term?">Can I cover next term?</button>
+<button type="button" data-prompt="What must a pupil bring to Lakeview?">What must my child bring?</button>
+<button type="button" data-prompt="When are the payments due at Mango Hill?">When do I pay?</button></div>
+""" + assistant("FeePlan", "Ask in your own words. Tap a question above to put it in the box.")
+    css, html = shell("FeePlan", color, body, "School fees planner", "Know what next term costs, what you're short, and when to pay.")
     write(f"{out}/styles.css", css); write(f"{out}/index.html", html)
     write(f"{out}/site.js", site_js("Tell me your children's schools and classes, what you have saved and what you can add each month.",
         {"clear_plan": {"title": "Delete your plan?", "sentence": "This removes the children and amounts saved in this browser.", "confirm": "Delete the plan", "decline": "Keep it"}},

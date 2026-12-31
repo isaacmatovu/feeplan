@@ -1,18 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FeePlan: school fees planner</title><link rel="stylesheet" href="styles.css">
+<title>FeePlan</title><link rel="stylesheet" href="styles.css">
 <script type="module" src="script.js"></script><script type="module" src="site.js"></script></head>
-<body><header><h1>FeePlan: school fees planner</h1></header><div class="demo">Demo for a hackathon. The schools, fees and requirements are made up.</div>
-<main><h2>Your children</h2><form id="child-form">
-<label>Child's first name or nickname<input name="name" required maxlength="30"></label><label>School<select name="school"><option value="mango-hill">Mango Hill Primary School</option><option value="lakeview">Lakeview Junior School</option></select></label>
-<label>Class<select name="cls"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option><option>P7</option></select></label><label>Section<select name="section"><option>day</option><option>boarding</option></select></label>
-<button>Add child</button></form><p id="error" role="alert"></p><ul id="children"></ul>
-<h2>Your money</h2><form id="money-form"><label>Saved now (UGX)<input name="saved" type="number" min="0" step="1000" value="0"></label>
-<label>You can add each month (UGX)<input name="monthly" type="number" min="0" step="1000" value="0"></label><button>Save</button></form>
-<h2>Term plan</h2><div id="plan" aria-live="polite"></div><button id="clear" type="button">Delete my plan</button>
+<body><header class="hero"><div class="wrap"><p class="kicker">School fees planner</p><h1>FeePlan</h1><p class="tagline">Know what next term costs, what you're short, and when to pay.</p></div></header>
+<div class="demo">Demo for a hackathon. The schools, fees and requirements are made up.</div>
+<main class="wrap"><div class="grid planner">
+<div class="stack">
+<section class="card"><h2><span class="step">1</span>Your children</h2>
+<form id="child-form">
+<label class="full">First name or nickname<input name="name" required maxlength="30" placeholder="e.g. Amina"></label>
+<label class="full">School<select name="school"><option value="mango-hill">Mango Hill Primary School</option><option value="lakeview">Lakeview Junior School</option></select></label>
+<label>Class<select name="cls"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option><option>P7</option></select></label>
+<label>Section<select name="section"><option value="day">Day</option><option value="boarding">Boarding</option></select></label>
+<button class="full">Add child</button></form>
+<p id="error" role="alert"></p><ul id="children" class="chips"></ul></section>
+<section class="card"><h2><span class="step">2</span>Your money</h2>
+<form id="money-form">
+<label class="full">Saved now (UGX)<input name="saved" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+<label class="full">You can add each month (UGX)<input name="monthly" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+<button class="full">Update my plan</button></form></section>
+</div>
+<section class="card summary"><h2><span class="step">3</span>Your term plan</h2><div id="plan" aria-live="polite"></div>
+<button id="clear" type="button" class="quiet">Delete my plan</button></section>
+</div>
+<div class="prompts" aria-label="Example questions">
+<button type="button" data-prompt="My daughter is in P5 day at Mango Hill. I have 200,000 and can add 150,000 a month. Can I cover next term?">Can I cover next term?</button>
+<button type="button" data-prompt="What must a pupil bring to Lakeview?">What must my child bring?</button>
+<button type="button" data-prompt="When are the payments due at Mango Hill?">When do I pay?</button></div>
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask FeePlan</h2>
-  <p>Ask what next term will cost and whether your savings cover it.</p>
+  <p>Ask in your own words. Tap a question above to put it in the box.</p>
   <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
   <div id="agent-app">
