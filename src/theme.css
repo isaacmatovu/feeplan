@@ -6,9 +6,9 @@ body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color
 .hero h1{margin:0;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
 .kicker{margin:0 0 8px;font-weight:600;color:#ffd479}
 .tagline{margin:12px 0 0;font-size:1.15rem;max-width:34ch}
-.demo{background:#fff4ce;text-align:center;padding:6px 16px;font-size:.85rem}
-main.wrap{padding-bottom:64px}
-.hero + .demo + main{margin-top:24px}
+.note{text-align:center;padding:0 16px 24px;font-size:.8rem;color:#5d6070}
+main.wrap{padding-bottom:32px}
+.hero + main{margin-top:24px}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 .grid.planner{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .stack{display:grid;gap:20px}
@@ -52,3 +52,5 @@ th,td{padding:10px 6px;text-align:left;border-bottom:1px solid #eceaf3}
 th{font-size:.8rem;color:#5d6070}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.grid.planner{grid-template-columns:minmax(0,1fr)}.hero{padding:32px 0}}
+/* More room between the cards in "Agents working for you". */
+.ns-agents .ns-anode + .ns-anode{margin-top:12px}

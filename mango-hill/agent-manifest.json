@@ -5,7 +5,7 @@
       "name": "mango_hill",
       "front_man": "mango_hill_office",
       "hocon": "./mango_hill.network.json",
-      "description": "Ask about fees, requirements and payment dates at Mango Hill Primary School (demo).",
+      "description": "Ask about fees, requirements and payment dates at Mango Hill Primary School.",
       "tags": [
         "agentified-website"
       ],

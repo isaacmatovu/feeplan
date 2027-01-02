@@ -5,7 +5,7 @@
       "name": "feeplan",
       "front_man": "fee_planner",
       "hocon": "./feeplan.network.json",
-      "description": "Plan next term's school fees: what it costs, what you are short and when to pay (demo).",
+      "description": "Plan next term's school fees: what it costs, what you are short and when to pay.",
       "tags": [
         "agentified-website"
       ],

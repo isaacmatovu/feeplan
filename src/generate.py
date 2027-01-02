@@ -43,8 +43,8 @@ def shell(title, color, body, kicker="", tagline=""):
 <title>{title}</title><link rel="stylesheet" href="styles.css">
 <script type="module" src="script.js"></script><script type="module" src="site.js"></script></head>
 <body><header class="hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{title}</h1><p class="tagline">{tagline}</p></div></header>
-<div class="demo">Demo for a hackathon. The schools, fees and requirements are made up.</div>
-<main class="wrap">{body}</main></body></html>
+<main class="wrap">{body}</main>
+<footer class="note">Sample data: the schools, fees and requirements are fictional.</footer></body></html>
 """
 
 def assistant(name, sentence):
@@ -127,7 +127,7 @@ def school(key, s):
           + action % '\n    availability: "bridge",\n    callerOrigins: ["*"],' + ");\n}\n")
     write(f"{out}/site.js", site_js(f"I can tell you {s['name']}'s fees, requirements and payment dates.", {}, "", False))
     q = ["What is P5 day tuition?", "What must a pupil bring?", "When is the second instalment due?", "Can you reserve a place for my child?"]
-    desc = f"Ask about fees, requirements and payment dates at {s['name']} (demo)."
+    desc = f"Ask about fees, requirements and payment dates at {s['name']}."
     write(f"{out}/{net}.hocon", hocon(desc, q, front, f"Answers questions about tuition, requirements and payment dates at {s['name']}.",
         f"\nYou are the school office assistant of {s['name']}, a made-up demo school. You help parents with tuition, requirements and payment dates.\n"
         "This site cannot reserve places, take payments or give discounts.\n", ["website_get_school_fees"], {}))
@@ -175,7 +175,7 @@ def planner():
         '    if (action === "clear_plan") {\n      return { "Children in plan": App.page.getState().children.length };\n    }', True))
     q = ["My daughter is in P5 day at Mango Hill. I have 200,000 and can add 150,000 a month. Can I cover next term?",
          "What must a pupil bring to Lakeview?", "Delete my plan", "Can you pay the fees for me?"]
-    desc = "Plan next term's school fees: what it costs, what you are short and when to pay (demo)."
+    desc = "Plan next term's school fees: what it costs, what you are short and when to pay."
     tools = ["get_planner", "add_child", "set_money", "clear_plan"]
     inst = f"""
 You are FeePlan, a school fees planner for parents. The schools you know are made-up demo schools: {", ".join(s["name"] for s in SCHOOLS.values())}.

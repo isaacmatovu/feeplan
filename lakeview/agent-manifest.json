@@ -5,7 +5,7 @@
       "name": "lakeview",
       "front_man": "lakeview_office",
       "hocon": "./lakeview.network.json",
-      "description": "Ask about fees, requirements and payment dates at Lakeview Junior School (demo).",
+      "description": "Ask about fees, requirements and payment dates at Lakeview Junior School.",
       "tags": [
         "agentified-website"
       ],
